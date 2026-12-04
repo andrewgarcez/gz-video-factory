@@ -1,56 +1,49 @@
 # GZ Video Factory
 
-A local studio that turns a **product registration into short vertical videos** (1080×1920) for affiliate marketing: it analyzes the product, writes scripts, narrates in Brazilian Portuguese, renders the video with camera movement, animated captions and a call to action, and prepares everything for the **user to review, approve and publish**.
+A local studio that turns a **product registration into short vertical videos** (1080×1920) for affiliate marketing: it analyzes the product, writes scripts, narrates in Brazilian Portuguese, renders the video with captions and a call to action, and leaves everything ready for the **user to review, approve and publish**.
 
 🇧🇷 *Estúdio local que transforma o cadastro de um produto em vídeos curtos verticais: analisa, escreve roteiros, narra em pt-BR, renderiza e deixa tudo pronto para o usuário aprovar e publicar.*
 
-> Showcase repository: documentation only, the source code is kept private. Personal project; everything is free and runs locally with no paid APIs. Not affiliated with any social network.
+> Personal project. Showcase repository: documentation and screenshots only, the source code is kept private.
 
 ## Features
 
-- **Product Finder:** register products (or import CSV) with authorized images; media marked as AI-generated is labeled.
-- **Analyzer:** commercial potential score (0–100) with visible criteria.
-- **Script Studio:** 8 formats × 4 durations; offline templates, optional local LLM (Ollama) or an assisted batch flow.
-- **Video editor and render:** scenes, transitions, captions, voice, music with ducking, −14 LUFS loudness, fast 540p preview and final 1080×1920 H.264.
-- **Batch queue:** persistent queue with pause/resume/cancel and an unattended mode.
-- **Publishing Center:** compliance checklist → approval → export package; posting schedule. Publishing stays manual.
-- **Analytics:** metrics entered by the user, compared by format, template, hook and duration.
-- **Maintenance:** disk usage, cleanup and automatic weekly backup.
+- **Product Finder:** register products with authorized images; AI-generated media is labeled.
+- **Product analyst:** commercial potential score with visible criteria.
+- **Script Studio:** several formats and durations; works offline, with optional local AI.
+- **Video editor and render:** scenes, transitions, captions, narration and music, with fast preview and final export.
+- **Batch queue:** several videos in a row, with pause, resume and an unattended mode.
+- **Scenario library:** reusable backgrounds, generated locally.
+- **Publishing Center:** compliance checklist, approval and posting schedule. Publishing stays manual.
+- **Analytics:** results entered by the user, compared by format, template, hook and duration.
+- **Maintenance:** cleanup and automatic backup.
 
-## Architecture
+## Screenshots
 
-```
-Streamlit (views/)  ──►  modules/ (business rules)  ──►  core/ (db, paths, ffmpeg, settings)
-                                  │
-                                  └─►  modules/video/  (video engine)
-```
+Interface in Portuguese. Test data only; personal information was removed from the images.
 
-- One page = one file in `views/`; pages only display and call functions in `modules/`.
-- SQLite with one connection per call (safe between the UI and the batch worker thread), WAL mode.
-- Rendering with Pillow frames piped into FFmpeg: smooth sub-pixel camera movement and full control over transitions and overlays, testable in pure Python.
-- Pluggable text AI with the same output format: rules → local Ollama → assisted batch.
-- Main tables carry an `owner_id`, so a future multi-user version needs no redesign.
+| | |
+|---|---|
+| ![Dashboard](docs/screenshots/01-dashboard.png) | ![Product intake](docs/screenshots/02-entrada-produtos.png) |
+| **Dashboard:** production and posting progress | **Product intake:** one folder per product |
+| ![Voice Studio](docs/screenshots/03-voice-studio.png) | ![Batch production](docs/screenshots/04-producao-em-lote.png) |
+| **Voice Studio:** free pt-BR narration | **Batch production:** queue with pause/resume |
+| ![Scenario library](docs/screenshots/05-biblioteca-cenarios.png) | |
+| **Scenario library:** reusable backgrounds | |
 
 ## Tech stack
 
-Python · Streamlit · SQLite · FFmpeg · Pillow · edge-tts / Windows voice · pandas · altair · pytest
+Python · Streamlit · SQLite · FFmpeg · Pillow · edge-tts · pandas · pytest
 
 ## Quality
 
-- Automated test suite (172 tests according to the project documentation) covering scripts, voices, captions, real rendering (preview and final), batch queue, publishing, backup and every UI page.
-- A diagnostics script checks Python, packages, FFmpeg, database, fonts and runs a test render.
-
-## Run (Windows)
-
-1. Install Python 3.10–3.13.
-2. Double-click `iniciar.bat` — it creates an isolated environment, installs dependencies and offers to install FFmpeg.
-3. The app opens at `http://localhost:8501`.
+Automated test suite (172 tests according to the project documentation) covering scripts, voices, captions, rendering, batch queue, publishing, backup and every page.
 
 ## Privacy and responsibility
 
-- No keys or credentials are published (`.env` and the database are git-ignored in the project).
+- No keys or credentials are stored in the project.
 - The app warns about risky claims in scripts and never publishes by itself.
 
 ## Roadmap
 
-Optional local background removal, more templates, per-network call-to-action variants and a multichannel offers module.
+More templates, per-network call-to-action variants and a multichannel offers module.
